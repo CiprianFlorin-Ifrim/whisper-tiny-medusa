@@ -1,0 +1,42 @@
+name: whisper-medusa
+
+# Install torch and all ML dependencies via pip to guarantee the latest
+# MPS-enabled builds on Apple Silicon. Conda's pytorch channel lags
+# behind pip on MPS support so pip is preferred throughout.
+
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.11
+  - pip>=23.3
+
+  - pip:
+      # Core PyTorch MPS acceleration available from 2.1+ on Apple Silicon.
+      # Install without the CUDA index URL so pip resolves the right wheel.
+      - torch>=2.2.0
+      - torchaudio>=2.2.0
+      - torchcodec>=0.10.0
+
+      # HuggingFace stack
+      - transformers>=4.40.0
+      - datasets>=2.18.0
+      - accelerate>=0.28.0
+      - tokenizers>=0.15.0
+
+      # Audio processing
+      - soundfile>=0.12.1
+      - librosa>=0.10.1
+
+      # Evaluation
+      - jiwer>=3.0.4          # WER computation (Phase 2+)
+
+      # Numerics and plotting
+      - numpy>=1.26.0
+      - matplotlib>=3.8.0
+
+      # Notebook environment
+      - ipykernel>=6.29.0
+      - jupyter>=1.0.0
+      - ipywidgets>=8.1.0     # progress bars in notebook output
